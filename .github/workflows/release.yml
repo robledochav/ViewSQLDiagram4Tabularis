@@ -46,7 +46,17 @@ jobs:
             binary-suffix: ".exe"
 
     steps:
-      - uses: actions/checkout@v5
+      # This repository uses SHA-256 object names, which actions/checkout
+      # cannot fetch ("couldn't find remote ref <sha>"), so check out by ref.
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth 1 origin "${{ github.ref }}"
+          git checkout -q FETCH_HEAD
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -142,8 +152,17 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Checkout (for the .tabularium manifest asset)
-        uses: actions/checkout@v5
+      # This repository uses SHA-256 object names, which actions/checkout
+      # cannot fetch ("couldn't find remote ref <sha>"), so check out by ref.
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth 1 origin "${{ github.ref }}"
+          git checkout -q FETCH_HEAD
 
       - name: Download all build artifacts
         uses: actions/download-artifact@v5
