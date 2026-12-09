@@ -1,6 +1,6 @@
 {
   "name": "view-diagram-ui",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "private": true,
   "type": "module",
   "description": "UI extension bundle for the View Diagram Tabularis plugin.",
