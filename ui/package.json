@@ -1,0 +1,30 @@
+{
+  "name": "view-diagram-ui",
+  "version": "1.2.3",
+  "private": true,
+  "type": "module",
+  "description": "UI extension bundle for the View Diagram Tabularis plugin.",
+  "author": "Carlos Lameiro (https://www.lameiro.net)",
+  "homepage": "https://www.lameiro.net",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "^3.1.4",
+    "@tabularis/plugin-api": "^0.4.0",
+    "node-sql-parser": "^5.4.0",
+    "sql-formatter": "^15.10.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1",
+    "vitest": "^5.1.2"
+  },
+  "license": "Apache-2.0"
+}

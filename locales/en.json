@@ -1,0 +1,143 @@
+{
+  "toolbar": {
+    "label": "Diagram",
+    "tooltip": "Show how this view is built"
+  },
+  "menu": {
+    "label": "View diagram"
+  },
+  "panel": {
+    "title": "View diagram: {{name}}",
+    "context": "Driver: {{driver}} · Schema: {{schema}}",
+    "notView": "\"{{name}}\" is a table, not a view. The diagram is for views.",
+    "noObject": "Open a view's data first, then press Diagram.",
+    "unsupported": "Views on this connection type ({{driver}}) are not supported yet. Supported: MariaDB/MySQL, PostgreSQL, SQLite.",
+    "error": "Could not read the view definition: {{message}}",
+    "parseError": "The diagram could not read this SQL yet ({{message}}). Here is the SQL as stored."
+  },
+  "tabs": {
+    "diagram": "Diagram",
+    "sql": "SQL",
+    "edit": "Edit"
+  },
+  "set": {
+    "part": "Part {{n}}"
+  },
+  "summary": {
+    "tables": "{{count}} tables",
+    "table": "1 table"
+  },
+  "actions": {
+    "copySql": "Copy SQL",
+    "fit": "Fit",
+    "close": "Close",
+    "saveSql": "Save SQL…",
+    "exportSvg": "Export SVG…",
+    "copied": "Copied",
+    "saved": "Saved {{name}}",
+    "exportPng": "Export PNG…"
+  },
+  "node": {
+    "output": "Output",
+    "columns": "{{count}} columns",
+    "subquery": "subquery",
+    "more": "+{{count}} more columns",
+    "open": "Open ›",
+    "openInner": "Open inner query",
+    "drillHint": "Double-click to open the inner query",
+    "recursive": "recursive, reads itself",
+    "recursiveCte": "recursive",
+    "allColumns": "all",
+    "usedColumns": "used",
+    "allColumnsHint": "Show every column of this table (used ones are marked with a dot)",
+    "usedColumnsHint": "Show only the columns this view uses"
+  },
+  "details": {
+    "overview": "Overview",
+    "hint": "Click a table, a join line or an output column. Hover an output column to trace where it comes from. Drag or use the scrollbars to move around; Ctrl+scroll or the + and − buttons zoom.",
+    "sources": "Sources ({{count}})",
+    "join": "Join",
+    "filters": "Filters",
+    "columnsUsed": "Columns used ({{count}})",
+    "feeds": "Feeds outputs ({{count}})",
+    "whereJoin": "Joined in WHERE",
+    "expression": "Expression",
+    "from": "Comes from",
+    "constant": "A constant (no source column)",
+    "window": "Window"
+  },
+  "explorer": {
+    "label": "View diagram",
+    "pick": "Choose a view ({{count}})",
+    "none": "No views in this schema",
+    "loading": "Loading views…",
+    "failed": "Could not list views",
+    "open": "Open",
+    "refresh": "Reload the list of views"
+  },
+  "a11y": {
+    "canvas": "View diagram. Tab moves between tables, joins and output columns; Enter selects. Keys: + and − zoom, 0 fits, 1 is 100%.",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
+  },
+  "edit": {
+    "intro": "Change the view below. Each field is checked when you leave it (Ctrl+Enter in the larger boxes). Nothing is saved to the database: copy the statement on the right and run it in a Tabularis console.",
+    "lossy": "Heads-up: this view uses details the editor cannot keep (type casts or collations). They will be missing from the generated statement; check it before running.",
+    "tables": "Tables and joins",
+    "columns": "Output columns",
+    "filters": "Filters, grouping and order",
+    "joinType": "Join type for {{alias}}",
+    "removeTable": "Remove this table",
+    "addTable": "Add a table",
+    "add": "Add",
+    "cancel": "Cancel",
+    "tablePlaceholder": "schema.table",
+    "aliasPlaceholder": "alias",
+    "onRequired": "An ON condition is needed (or choose CROSS JOIN).",
+    "name": "Name",
+    "expression": "Expression",
+    "expressionPlaceholder": "expression, e.g. t.amount * 1.13",
+    "addColumn": "Add column",
+    "up": "Move up",
+    "down": "Move down",
+    "removeColumn": "Remove this column",
+    "required": "This field cannot be empty.",
+    "invalid": "Not applied: {{message}}",
+    "changed": "Edited statement",
+    "unchanged": "Statement (no changes yet)",
+    "reset": "Reset",
+    "showDiagram": "Show diagram",
+    "dropAndCreate": "Use DROP VIEW + CREATE VIEW (needed when columns are renamed or removed)",
+    "problem": "Check: {{what}} refers to a table that is no longer in the view.",
+    "howToRun": "To apply: copy one of the statements, open a new console on this connection in Tabularis, paste and run. Create New View makes a separate view; Edit View replaces this one. Then reopen the diagram to see the stored version.",
+    "viewEdited": "Edited",
+    "viewOriginal": "Original",
+    "cannot": {
+      "notSelect": "Only views built from a SELECT can be edited here.",
+      "setOperation": "Views made of UNION / INTERSECT / EXCEPT are view-only for now.",
+      "parse": "This view's SQL could not be read for editing.",
+      "joinGroup": "This view joins a bracketed group of tables (JOIN (a JOIN b ON …) ON …), which the form cannot edit yet. The Diagram and SQL tabs show it in full."
+    },
+    "pickColumns": "Columns ({{count}}), {{picked}} in the output. Tick to add, untick to remove.",
+    "columnsLoading": "Loading columns…",
+    "columnsFailed": "Could not read this table's columns",
+    "columnsNone": "No columns found (the table may be in another schema or not exist).",
+    "filterColumns": "Filter columns",
+    "copyNew": "Copy Create New View SQL Statement",
+    "copyNewHint": "CREATE VIEW with the name below: makes a new view and leaves this one as it is",
+    "copyEdit": "Copy Edit View SQL Statement",
+    "copyEditHint": "CREATE OR REPLACE VIEW with this view's name: replaces this view",
+    "showStatement": "Showing:",
+    "modeNew": "New view",
+    "modeEdit": "Edit this view",
+    "newName": "New view name"
+  },
+  "stmt": {
+    "noDefiner": "The view's DEFINER could not be read, so the statement will make you the definer.",
+    "pgColumns": "PostgreSQL only allows CREATE OR REPLACE VIEW when existing columns keep their names and order (new ones go at the end). Tick DROP VIEW + CREATE VIEW if you renamed, removed or reordered columns.",
+    "dropLoses": "DROP VIEW removes the view's grants and fails if other views depend on it.",
+    "materialized": "This is a materialized view: it is dropped and created again, and its data is rebuilt.",
+    "newNameMissing": "Enter a name for the new view.",
+    "newNameSame": "This is the current view's name: CREATE VIEW will fail because the view exists. Use Edit View to replace it, or choose another name."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "name": "view-diagram",
+  "version": "1.2.3",
+  "description": "View Diagram draws your MariaDB and PostgreSQL views as diagrams in Tabularis, showing their tables, joins, filters and column lineage, and helps you edit them. By Carlos Lameiro (www.lameiro.net).",
+  "kind": "driver",
+  "license": "Apache-2.0",
+  "homepage": "https://www.lameiro.net",
+  "documentation_url": "https://github.com/robledochav/ViewSQLDiagram4Tabularis#readme",
+  "support": {
+    "issues_url": "https://github.com/robledochav/ViewSQLDiagram4Tabularis/issues"
+  },
+  "tags": [
+    "views",
+    "diagram",
+    "sql",
+    "mariadb",
+    "mysql",
+    "postgresql"
+  ],
+  "min_runtime_version": "0.35.0",
+  "engine": "view-diagram",
+  "paradigms": [
+    "relational"
+  ],
+  "default_username": "",
+  "executable": "view-diagram-plugin",
+  "capabilities": {
+    "schemas": false,
+    "views": false,
+    "routines": false,
+    "file_based": false,
+    "folder_based": false,
+    "no_connection_required": true,
+    "identifier_quote": "\"",
+    "alter_primary_key": false,
+    "alter_column": false,
+    "create_foreign_keys": false,
+    "manage_tables": false,
+    "readonly": true
+  },
+  "data_types": [
+    {
+      "name": "INTEGER",
+      "category": "numeric",
+      "requires_length": false,
+      "requires_precision": false
+    },
+    {
+      "name": "TEXT",
+      "category": "string",
+      "requires_length": false,
+      "requires_precision": false
+    }
+  ],
+  "ui_extensions": [
+    {
+      "slot": "data-grid.toolbar.actions",
+      "module": "ui/dist/index.js",
+      "api_version": "0.4.0"
+    },
+    {
+      "slot": "data-grid.context-menu.items",
+      "module": "ui/dist/index.js",
+      "api_version": "0.4.0"
+    },
+    {
+      "slot": "explorer.connection.actions",
+      "module": "ui/dist/index.js",
+      "api_version": "0.4.0"
+    }
+  ]
+}

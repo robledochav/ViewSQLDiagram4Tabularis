@@ -1,0 +1,1 @@
+select `s`.`rowid` AS `rowid`,`s`.`nom` AS `nom` from `dolibarr`.`llx_societe` `s` where exists(select 1 from `dolibarr`.`llx_facture` `f` where `f`.`fk_soc` = `s`.`rowid` and `f`.`fk_statut` = 1 limit 1) and `s`.`status` = 1

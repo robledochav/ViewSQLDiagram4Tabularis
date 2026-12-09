@@ -1,0 +1,17 @@
+[package]
+name = "view-diagram-plugin"
+version = "1.0.0"
+edition = "2021"
+description = "Tabularis driver plugin for View Diagram"
+authors = ["Carlos Lameiro"]
+homepage = "https://www.lameiro.net"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+serde_json = "1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = "symbols"

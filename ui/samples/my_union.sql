@@ -1,0 +1,1 @@
+select `a`.`id` AS `id`,`a`.`label` AS `label`,'invoice' AS `kind` from `llx_facture` `a` where `a`.`fk_statut` > 0 union all select `b`.`rowid` AS `rowid`,`b`.`ref` AS `ref`,'order' AS `kind` from `llx_commande` `b`, `llx_societe` `s` where `b`.`fk_soc` = `s`.`rowid` and `s`.`client` = 1

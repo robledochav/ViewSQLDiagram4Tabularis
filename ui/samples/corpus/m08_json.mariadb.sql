@@ -1,0 +1,1 @@
+select `e`.`rowid` AS `rowid`,json_unquote(json_extract(`e`.`options`,'$.color')) AS `color`,if(`e`.`qty` is null,0,`e`.`qty`) AS `qty`,`e`.`price` * `e`.`qty` AS `amount`,coalesce(`e`.`note`,'') like '%urgent%' AS `urgent` from `dolibarr`.`llx_extra` `e` where `e`.`dt` between '2025-01-01' and '2025-12-31' and `e`.`kind` not in ('x','y')

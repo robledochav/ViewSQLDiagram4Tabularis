@@ -1,0 +1,1 @@
+select 'A' AS `src`,`a`.`rowid` AS `id` from `dolibarr`.`llx_propal` `a` union select 'B' AS `B`,`b`.`rowid` AS `rowid` from `dolibarr`.`llx_commande` `b` union all select 'C' AS `C`,`c`.`rowid` AS `rowid` from `dolibarr`.`llx_facture` `c`

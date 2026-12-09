@@ -1,0 +1,1 @@
+select `f`.`fk_soc` AS `fk_soc`,`f`.`ref` AS `ref`,`f`.`total_ttc` AS `total_ttc`,row_number() over ( partition by `f`.`fk_soc` order by `f`.`datef` desc) AS `rn`,sum(`f`.`total_ttc`) over ( partition by `f`.`fk_soc`) AS `soc_total` from `dolibarr`.`llx_facture` `f`

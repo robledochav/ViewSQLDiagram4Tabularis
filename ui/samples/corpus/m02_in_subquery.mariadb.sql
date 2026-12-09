@@ -1,0 +1,1 @@
+select `p`.`ref` AS `ref`,(select sum(`d`.`qty`) from `dolibarr`.`llx_facturedet` `d` where `d`.`fk_product` = `p`.`rowid`) AS `sold` from `dolibarr`.`llx_product` `p` where `p`.`rowid` in (select `fk_product` from `dolibarr`.`llx_product_stock` where `reel` > 0)

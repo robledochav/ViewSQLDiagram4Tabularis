@@ -1,0 +1,1 @@
+select `x`.`fk_soc` AS `fk_soc`,`x`.`n` AS `n`,`s`.`nom` AS `nom` from ((select `f`.`fk_soc` AS `fk_soc`,count(0) AS `n` from `dolibarr`.`llx_facture` `f` group by `f`.`fk_soc`) `x` join `dolibarr`.`llx_societe` `s` on(`s`.`rowid` = `x`.`fk_soc`)) where `x`.`n` > 5

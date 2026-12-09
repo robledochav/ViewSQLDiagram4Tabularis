@@ -1,0 +1,11 @@
+View Diagram, a plugin for Tabularis
+Copyright 2026 Carlos Lameiro
+https://www.lameiro.net
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It bundles the following third-party software; their licence texts are in
+THIRD-PARTY-LICENSES.txt:
+  - node-sql-parser 5.4.0 (Apache-2.0), Copyright taozhi8833998
+  - sql-formatter 15.10.0 (MIT)
+  - @dagrejs/dagre 3.1.4 and @dagrejs/graphlib 4.0.8 (MIT)
