@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.4 (2026-12-09)
+
+- Manifest names `README.md` (`readme` field) so the plugin registry shows the README.
+- Release workflow checks out by tag, because this repository uses SHA-256 commit IDs. No change in behaviour.
+
 ## 1.2.3 (2026-12-09)
 
 - Manifest fixed for the Tabularium registry (registry.tabularis.dev): removed the fields its schema rejects (`$schema`, `author`, `default_port: null`); added `documentation_url`, `support`, `tags` and `min_runtime_version`; new one-line description. The author stays in `description`, `NOTICE` and `README.md`. No change in behaviour.
