@@ -4,7 +4,25 @@ A [Tabularis](https://github.com/TabularisDB/tabularis) plugin that shows how a 
 
 Works with MariaDB/MySQL and PostgreSQL connections (SQLite too), over any Tabularis connection including SSH tunnels. It only reads view definitions; it never changes your database.
 
-## Install (Windows)
+## Install from the Tabularis registry (recommended)
+
+View Diagram is published on the Tabularis plugin registry:
+**[registry.tabularis.dev/plugins/viewsqldiagram4tabularis](https://registry.tabularis.dev/plugins/viewsqldiagram4tabularis)**
+
+1. Start Tabularis (0.35.0 or later).
+2. Open the registry page above and click **Open in Tabularis Desktop**.
+3. In Tabularis, check the **Install plugin from registry** dialog (name `viewsqldiagram4tabularis`, signature verified) and click **Install**.
+4. Open **Settings › Plugins › Installed**: **viewsqldiagram4tabularis** is switched on and shows **Up to date**.
+
+You can also search for `viewsqldiagram4tabularis` in **Settings › Plugins** inside Tabularis. Updates appear under **Settings › Plugins › Updates**. Packages are available for Windows, Linux and macOS (x64 and arm64).
+
+If an older copy named **view-diagram** (1.2.4 or earlier) is installed, it shows as a separate card: keep it switched off and switch **viewsqldiagram4tabularis** on.
+
+## Manual
+
+The full manual, with screenshots: **[View Diagram 1.2.5 plugin for Tabularis manual -07.pdf](View%20Diagram%201.2.5%20plugin%20for%20Tabularis%20manual%20-07.pdf)**
+
+## Install by hand (Windows, without the registry)
 
 1. Close Tabularis.
 2. Unzip `view-diagram-plugin-win-x64-<version>.zip` into
