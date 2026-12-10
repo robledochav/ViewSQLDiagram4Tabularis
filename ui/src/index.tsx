@@ -14,7 +14,7 @@ import {ViewDiagram} from './Diagram';
 import {dialectForDriver, fetchTableColumns, fetchViewDetails, fetchViewSql, listViews} from './fetchViewSql';
 import {parseView} from './model';
 
-const PLUGIN_ID = 'view-diagram';
+const PLUGIN_ID = 'viewsqldiagram4tabularis';
 
 type Vars = Record<string, unknown>;
 type Ctx = {tableName?: string | null; schema?: string | null; driver?: string | null; connectionId?: string | null} & Record<string, unknown>;

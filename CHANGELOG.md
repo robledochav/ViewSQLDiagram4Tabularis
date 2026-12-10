@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.5 (2026-12-10)
+
+- Manifest `name` changed from `view-diagram` to `viewsqldiagram4tabularis`, the id the registry pinned at first submit. Installing from registry.tabularis.dev failed with "Plugin archive mismatch: registry expected id 'viewsqldiagram4tabularis' but the archive manifest reports 'view-diagram'". The plugin now installs into `plugins/drivers/viewsqldiagram4tabularis`; remove an old `plugins/drivers/view-diagram` folder by hand. No change in behaviour.
+
 ## 1.2.4 (2026-12-09)
 
 - Manifest names `README.md` (`readme` field) so the plugin registry shows the README.

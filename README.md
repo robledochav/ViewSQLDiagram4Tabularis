@@ -8,9 +8,9 @@ Works with MariaDB/MySQL and PostgreSQL connections (SQLite too), over any Tabul
 
 1. Close Tabularis.
 2. Unzip `view-diagram-plugin-win-x64-<version>.zip` into
-   `%APPDATA%\tabularis\plugins\drivers\view-diagram\`
+   `%APPDATA%\tabularis\plugins\drivers\viewsqldiagram4tabularis\`
    so that the folder holds `.tabularium`, `view-diagram-plugin.exe`, `locales\` and `ui\`.
-3. Start Tabularis, open **Settings › Plugins**, and make sure **view-diagram** is switched on.
+3. Start Tabularis, open **Settings › Plugins**, and make sure **viewsqldiagram4tabularis** (View Diagram) is switched on.
 
 To update, replace the files and switch the plugin off and on (or restart Tabularis).
 

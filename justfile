@@ -69,43 +69,43 @@ build-ui:
 # so CARGO_TARGET_DIR and `build.target-dir` in Cargo config both work.
 [linux]
 dev-install: build
-    mkdir -p ~/.local/share/tabularis/plugins/drivers/view-diagram
+    mkdir -p ~/.local/share/tabularis/plugins/drivers/viewsqldiagram4tabularis
     target_dir="$(cargo metadata --format-version 1 --no-deps | sed -n 's/.*"target_directory":"\([^"]*\)".*/\1/p')"; \
-    cp "$target_dir/debug/view-diagram-plugin" ~/.local/share/tabularis/plugins/drivers/view-diagram/
-    cp .tabularium ~/.local/share/tabularis/plugins/drivers/view-diagram/
+    cp "$target_dir/debug/view-diagram-plugin" ~/.local/share/tabularis/plugins/drivers/viewsqldiagram4tabularis/
+    cp .tabularium ~/.local/share/tabularis/plugins/drivers/viewsqldiagram4tabularis/
     @if [ -d locales ]; then \
-        mkdir -p ~/.local/share/tabularis/plugins/drivers/view-diagram/locales; \
-        cp -r locales/* ~/.local/share/tabularis/plugins/drivers/view-diagram/locales/; \
+        mkdir -p ~/.local/share/tabularis/plugins/drivers/viewsqldiagram4tabularis/locales; \
+        cp -r locales/* ~/.local/share/tabularis/plugins/drivers/viewsqldiagram4tabularis/locales/; \
     fi
     @if [ -f ui/dist/index.js ]; then \
-        mkdir -p ~/.local/share/tabularis/plugins/drivers/view-diagram/ui/dist; \
-        cp ui/dist/index.js ~/.local/share/tabularis/plugins/drivers/view-diagram/ui/dist/; \
+        mkdir -p ~/.local/share/tabularis/plugins/drivers/viewsqldiagram4tabularis/ui/dist; \
+        cp ui/dist/index.js ~/.local/share/tabularis/plugins/drivers/viewsqldiagram4tabularis/ui/dist/; \
     fi
-    @echo "Installed to ~/.local/share/tabularis/plugins/drivers/view-diagram"
+    @echo "Installed to ~/.local/share/tabularis/plugins/drivers/viewsqldiagram4tabularis"
     @echo "Restart Tabularis (or toggle the plugin in Settings) to pick up changes."
 
 [macos]
 dev-install: build
-    mkdir -p "$HOME/Library/Application Support/tabularis/plugins/drivers/view-diagram"
+    mkdir -p "$HOME/Library/Application Support/tabularis/plugins/drivers/viewsqldiagram4tabularis"
     target_dir="$(cargo metadata --format-version 1 --no-deps | sed -n 's/.*"target_directory":"\([^"]*\)".*/\1/p')"; \
-    cp "$target_dir/debug/view-diagram-plugin" "$HOME/Library/Application Support/tabularis/plugins/drivers/view-diagram/"
-    cp .tabularium "$HOME/Library/Application Support/tabularis/plugins/drivers/view-diagram/"
+    cp "$target_dir/debug/view-diagram-plugin" "$HOME/Library/Application Support/tabularis/plugins/drivers/viewsqldiagram4tabularis/"
+    cp .tabularium "$HOME/Library/Application Support/tabularis/plugins/drivers/viewsqldiagram4tabularis/"
     @if [ -d locales ]; then \
-        mkdir -p "$HOME/Library/Application Support/tabularis/plugins/drivers/view-diagram/locales"; \
-        cp -r locales/* "$HOME/Library/Application Support/tabularis/plugins/drivers/view-diagram/locales/"; \
+        mkdir -p "$HOME/Library/Application Support/tabularis/plugins/drivers/viewsqldiagram4tabularis/locales"; \
+        cp -r locales/* "$HOME/Library/Application Support/tabularis/plugins/drivers/viewsqldiagram4tabularis/locales/"; \
     fi
     @if [ -f ui/dist/index.js ]; then \
-        mkdir -p "$HOME/Library/Application Support/tabularis/plugins/drivers/view-diagram/ui/dist"; \
-        cp ui/dist/index.js "$HOME/Library/Application Support/tabularis/plugins/drivers/view-diagram/ui/dist/"; \
+        mkdir -p "$HOME/Library/Application Support/tabularis/plugins/drivers/viewsqldiagram4tabularis/ui/dist"; \
+        cp ui/dist/index.js "$HOME/Library/Application Support/tabularis/plugins/drivers/viewsqldiagram4tabularis/ui/dist/"; \
     fi
-    @echo "Installed to ~/Library/Application Support/tabularis/plugins/drivers/view-diagram"
+    @echo "Installed to ~/Library/Application Support/tabularis/plugins/drivers/viewsqldiagram4tabularis"
     @echo "Restart Tabularis (or toggle the plugin in Settings) to pick up changes."
 
 [windows]
 [script]
 dev-install: build
     $ErrorActionPreference = "Stop"
-    $dest = Join-Path $env:APPDATA "tabularis\plugins\drivers\view-diagram"
+    $dest = Join-Path $env:APPDATA "tabularis\plugins\drivers\viewsqldiagram4tabularis"
     New-Item -ItemType Directory -Force -Path $dest | Out-Null
     Copy-Item (Join-Path (cargo metadata --format-version 1 --no-deps | ConvertFrom-Json).target_directory "debug\view-diagram-plugin.exe") $dest
     Copy-Item ".tabularium" $dest
@@ -123,15 +123,15 @@ dev-install: build
 # Remove the kind-scoped development install. Manage old flat copies in Settings.
 [linux]
 uninstall:
-    rm -rf ~/.local/share/tabularis/plugins/drivers/view-diagram
+    rm -rf ~/.local/share/tabularis/plugins/drivers/viewsqldiagram4tabularis
 
 [macos]
 uninstall:
-    rm -rf "$HOME/Library/Application Support/tabularis/plugins/drivers/view-diagram"
+    rm -rf "$HOME/Library/Application Support/tabularis/plugins/drivers/viewsqldiagram4tabularis"
 
 [windows]
 [script]
 uninstall:
     $ErrorActionPreference = "Stop"
-    $dest = Join-Path $env:APPDATA "tabularis\plugins\drivers\view-diagram"
+    $dest = Join-Path $env:APPDATA "tabularis\plugins\drivers\viewsqldiagram4tabularis"
     if (Test-Path $dest) { Remove-Item -Recurse -Force $dest }

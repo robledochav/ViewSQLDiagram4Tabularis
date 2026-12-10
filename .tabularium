@@ -1,6 +1,6 @@
 {
-  "name": "view-diagram",
-  "version": "1.2.4",
+  "name": "viewsqldiagram4tabularis",
+  "version": "1.2.5",
   "description": "View Diagram draws your MariaDB and PostgreSQL views as diagrams in Tabularis, showing their tables, joins, filters and column lineage, and helps you edit them. By Carlos Lameiro (www.lameiro.net).",
   "kind": "driver",
   "license": "Apache-2.0",
