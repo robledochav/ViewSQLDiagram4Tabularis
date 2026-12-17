@@ -2,10 +2,10 @@
 // Licensed under the Apache License, Version 2.0. SPDX-License-Identifier: Apache-2.0
 
 // ViewSQLDiagram4Tabularis: shows how a SQL view is built. Three ways in:
-//  - a Diagram button in the data grid toolbar,
-//  - a "View diagram" item in the data grid's right-click menu,
+//  - a View SQL Diagram button in the data grid toolbar,
+//  - a "View SQL Diagram" item in the data grid's right-click menu,
 //  - a view picker at the top of the Explorer, which needs no data loaded,
-//  - a "View diagram" item in the Explorer's right-click menu on a view (Tabularis 0.37.0 and later).
+//  - a "View SQL Diagram" item in the Explorer's right-click menu on a view (Tabularis 0.37.0 and later).
 
 import {copyText, defineSlot, saveFile, usePluginModal, usePluginQuery, usePluginToast, usePluginTranslation} from '@tabularis/plugin-api';
 import {useEffect, useRef, useState} from 'react';
@@ -156,7 +156,7 @@ function GridEntry({context}: {context: Ctx}) {
     );
 }
 
-/** "View diagram" in the Explorer's right-click menu on a view. The menu stays open while the diagram is shown, as Tabularis asks. */
+/** "View SQL Diagram" in the Explorer's right-click menu on a view. The menu stays open while the diagram is shown, as Tabularis asks. */
 function ExplorerViewMenuItem({context}: {context: Ctx}) {
     const close = context.onClose;
     const onClose = typeof close === 'function' ? (close as () => void) : undefined;

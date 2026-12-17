@@ -1,17 +1,17 @@
 {
   "toolbar": {
-    "label": "Diagram",
+    "label": "View SQL Diagram",
     "tooltip": "Show how this view is built"
   },
   "menu": {
-    "label": "View diagram",
+    "label": "View SQL Diagram",
     "loading": "Reading the view…"
   },
   "panel": {
     "title": "ViewSQLDiagram4Tabularis: {{name}}",
     "context": "Driver: {{driver}} · Schema: {{schema}}",
     "notView": "\"{{name}}\" is a table, not a view. The diagram is for views.",
-    "noObject": "Open a view's data first, then press Diagram.",
+    "noObject": "Open a view's data first, then press View SQL Diagram.",
     "unsupported": "Views on this connection type ({{driver}}) are not supported yet. Supported: MariaDB/MySQL, PostgreSQL, SQLite.",
     "error": "Could not read the view definition: {{message}}",
     "parseError": "The diagram could not read this SQL yet ({{message}}). Here is the SQL as stored."
@@ -68,7 +68,7 @@
     "window": "Window"
   },
   "explorer": {
-    "label": "View diagram",
+    "label": "View SQL Diagram",
     "pick": "Choose a view ({{count}})",
     "none": "No views in this schema",
     "loading": "Loading views…",
@@ -77,7 +77,7 @@
     "refresh": "Reload the list of views"
   },
   "a11y": {
-    "canvas": "View diagram. Tab moves between tables, joins and output columns; Enter selects. Keys: + and − zoom, 0 fits, 1 is 100%.",
+    "canvas": "View SQL Diagram. Tab moves between tables, joins and output columns; Enter selects. Keys: + and − zoom, 0 fits, 1 is 100%.",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out"
   },
