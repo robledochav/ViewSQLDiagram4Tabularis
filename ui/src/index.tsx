@@ -1,7 +1,7 @@
-// View Diagram, a plugin for Tabularis. Copyright 2026 Carlos Lameiro (https://www.lameiro.net).
+// ViewSQLDiagram4Tabularis, a plugin for Tabularis. Copyright 2026 Carlos Lameiro (https://www.lameiro.net).
 // Licensed under the Apache License, Version 2.0. SPDX-License-Identifier: Apache-2.0
 
-// View Diagram: shows how a SQL view is built. Three ways in:
+// ViewSQLDiagram4Tabularis: shows how a SQL view is built. Three ways in:
 //  - a Diagram button in the data grid toolbar,
 //  - a "View diagram" item in the data grid's right-click menu,
 //  - a view picker at the top of the Explorer, which needs no data loaded,

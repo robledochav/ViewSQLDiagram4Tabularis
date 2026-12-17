@@ -3,7 +3,7 @@
   "version": "1.2.6",
   "private": true,
   "type": "module",
-  "description": "UI extension bundle for the View Diagram Tabularis plugin.",
+  "description": "UI extension bundle for the ViewSQLDiagram4Tabularis plugin.",
   "author": "Carlos Lameiro (https://www.lameiro.net)",
   "homepage": "https://www.lameiro.net",
   "scripts": {

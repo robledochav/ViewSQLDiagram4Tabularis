@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import pkg from "./package.json";
 
-const BANNER = `/*! View Diagram ${pkg.version}, a plugin for Tabularis. Copyright 2026 Carlos Lameiro (https://www.lameiro.net). Licensed under the Apache License, Version 2.0. Bundled libraries: see THIRD-PARTY-LICENSES.txt. */\n`;
+const BANNER = `/*! ViewSQLDiagram4Tabularis ${pkg.version}, a plugin for Tabularis. Copyright 2026 Carlos Lameiro (https://www.lameiro.net). Licensed under the Apache License, Version 2.0. Bundled libraries: see THIRD-PARTY-LICENSES.txt. */\n`;
 
 // Puts the author and licence line at the top of the built file (after minifying).
 const banner = {

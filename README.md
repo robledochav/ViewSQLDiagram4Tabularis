@@ -1,4 +1,4 @@
-# View Diagram for Tabularis
+# ViewSQLDiagram4Tabularis
 
 A [Tabularis](https://github.com/TabularisDB/tabularis) plugin that shows how a SQL view is built: the tables it reads, how they are joined, how rows are filtered and grouped, and which source columns feed each output column.
 
@@ -6,7 +6,7 @@ Works with MariaDB/MySQL and PostgreSQL connections (SQLite too), over any Tabul
 
 ## Install from the Tabularis registry (recommended)
 
-View Diagram is published on the Tabularis plugin registry:
+ViewSQLDiagram4Tabularis is published on the Tabularis plugin registry:
 **[registry.tabularis.dev/plugins/viewsqldiagram4tabularis](https://registry.tabularis.dev/plugins/viewsqldiagram4tabularis)**
 
 1. Start Tabularis (0.35.0 or later).
@@ -28,7 +28,7 @@ The full manual, with screenshots: **[View Diagram 1.2.5 plugin for Tabularis ma
 2. Unzip `view-diagram-plugin-win-x64-<version>.zip` into
    `%APPDATA%\tabularis\plugins\drivers\viewsqldiagram4tabularis\`
    so that the folder holds `.tabularium`, `view-diagram-plugin.exe`, `locales\` and `ui\`.
-3. Start Tabularis, open **Settings › Plugins**, and make sure **viewsqldiagram4tabularis** (View Diagram) is switched on.
+3. Start Tabularis, open **Settings › Plugins**, and make sure **viewsqldiagram4tabularis** (ViewSQLDiagram4Tabularis) is switched on.
 
 To update, replace the files and switch the plugin off and on (or restart Tabularis).
 

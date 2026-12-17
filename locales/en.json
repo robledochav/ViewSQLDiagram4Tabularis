@@ -8,7 +8,7 @@
     "loading": "Reading the view…"
   },
   "panel": {
-    "title": "View diagram: {{name}}",
+    "title": "ViewSQLDiagram4Tabularis: {{name}}",
     "context": "Driver: {{driver}} · Schema: {{schema}}",
     "notView": "\"{{name}}\" is a table, not a view. The diagram is for views.",
     "noObject": "Open a view's data first, then press Diagram.",

@@ -2,7 +2,7 @@
 name = "view-diagram-plugin"
 version = "1.0.0"
 edition = "2021"
-description = "Tabularis driver plugin for View Diagram"
+description = "Tabularis driver plugin for ViewSQLDiagram4Tabularis"
 authors = ["Carlos Lameiro"]
 homepage = "https://www.lameiro.net"
 license = "Apache-2.0"

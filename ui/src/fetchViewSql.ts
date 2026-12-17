@@ -1,4 +1,4 @@
-// View Diagram, a plugin for Tabularis. Copyright 2026 Carlos Lameiro (https://www.lameiro.net).
+// ViewSQLDiagram4Tabularis, a plugin for Tabularis. Copyright 2026 Carlos Lameiro (https://www.lameiro.net).
 // Licensed under the Apache License, Version 2.0. SPDX-License-Identifier: Apache-2.0
 
 // Reads a view's SQL definition through the active connection with one

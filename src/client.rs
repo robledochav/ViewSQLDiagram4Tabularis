@@ -1,4 +1,4 @@
-// View Diagram, a plugin for Tabularis. Copyright 2026 Carlos Lameiro (https://www.lameiro.net).
+// ViewSQLDiagram4Tabularis, a plugin for Tabularis. Copyright 2026 Carlos Lameiro (https://www.lameiro.net).
 // Licensed under the Apache License, Version 2.0. SPDX-License-Identifier: Apache-2.0
 
 //! Driver connection layer.
@@ -24,7 +24,7 @@ impl Client {
     #[allow(dead_code)]
     pub fn connect(params: ConnectionParams) -> Result<Self, PluginError> {
         // TODO: implement connection.
-        // For View Diagram, replace with the real library call.
+        // For ViewSQLDiagram4Tabularis, replace with the real library call.
         Ok(Self { params })
     }
 }

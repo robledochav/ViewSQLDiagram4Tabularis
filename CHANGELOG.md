@@ -3,6 +3,7 @@
 ## 1.2.6 (2026-12-17)
 
 - Explorer: right-click a view and pick **View diagram** to open its diagram straight away, without loading its rows. Uses the new `explorer.view.context-menu.items` slot from Tabularis 0.37.0 (added for issue TabularisDB/tabularis#1813). The menu closes when the diagram closes. On older Tabularis versions the item does not appear and everything else works as before.
+- Renamed View Diagram to **ViewSQLDiagram4Tabularis** in the manifest description, README, NOTICE, the diagram window title, source headers and the bundle banner. The plugin id (`viewsqldiagram4tabularis`), executable and zip names stay as they are, so updates and the registry are unaffected. Menu items still read **View diagram** (the action).
 - The Diagram button in the data grid toolbar shows again from Tabularis 0.36.0 (TabularisDB/tabularis#1812, fixed on the Tabularis side). No plugin change.
 
 ## 1.2.5 (2026-12-10)
