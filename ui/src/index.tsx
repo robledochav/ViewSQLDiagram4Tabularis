@@ -4,11 +4,12 @@
 // View Diagram: shows how a SQL view is built. Three ways in:
 //  - a Diagram button in the data grid toolbar,
 //  - a "View diagram" item in the data grid's right-click menu,
-//  - a view picker at the top of the Explorer, which needs no data loaded.
+//  - a view picker at the top of the Explorer, which needs no data loaded,
+//  - a "View diagram" item in the Explorer's right-click menu on a view (Tabularis 0.37.0 and later).
 
 import {copyText, defineSlot, saveFile, usePluginModal, usePluginQuery, usePluginToast, usePluginTranslation} from '@tabularis/plugin-api';
-import {useEffect, useState} from 'react';
-import type {CSSProperties} from 'react';
+import {useEffect, useRef, useState} from 'react';
+import type {CSSProperties, ReactNode} from 'react';
 import en from '../../locales/en.json';
 import {ViewDiagram} from './Diagram';
 import {dialectForDriver, fetchTableColumns, fetchViewDetails, fetchViewSql, listViews} from './fetchViewSql';
@@ -34,11 +35,25 @@ function useT() {
     };
 }
 
-/** Reads a view's SQL, parses it and opens the diagram; shows a message when it can't. */
-function useDiagram(context: Ctx) {
+/** Runs onGone once its content unmounts, which is when the plugin modal closes. */
+function CloseWith({onGone, children}: {onGone: () => void; children: ReactNode}) {
+    const latest = useRef(onGone);
+    latest.current = onGone;
+    // Only on unmount: a new onGone from a context update must not count as closing.
+    useEffect(() => () => latest.current(), []);
+    return <>{children}</>;
+}
+
+/**
+ * Reads a view's SQL, parses it and opens the diagram; shows a message when it can't.
+ * onModalClosed runs when that modal closes (the Explorer menu uses it to close itself).
+ */
+function useDiagram(context: Ctx, onModalClosed?: () => void) {
     const t = useT();
     const {executeQuery} = usePluginQuery();
-    const {openModal, closeModal} = usePluginModal();
+    const {openModal: openPluginModal, closeModal} = usePluginModal();
+    const openModal = (options: Parameters<typeof openPluginModal>[0]) =>
+        openPluginModal(onModalClosed ? {...options, content: <CloseWith onGone={onModalClosed}>{options.content}</CloseWith>} : options);
     const toast = usePluginToast();
     const [busy, setBusy] = useState(false);
 
@@ -141,6 +156,24 @@ function GridEntry({context}: {context: Ctx}) {
     );
 }
 
+/** "View diagram" in the Explorer's right-click menu on a view. The menu stays open while the diagram is shown, as Tabularis asks. */
+function ExplorerViewMenuItem({context}: {context: Ctx}) {
+    const close = context.onClose;
+    const onClose = typeof close === 'function' ? (close as () => void) : undefined;
+    const {t, open, busy} = useDiagram(context, onClose);
+    const name = typeof context.objectName === 'string' ? context.objectName : null;
+    return (
+        <button
+            type="button"
+            onClick={() => void open(name)}
+            disabled={busy}
+            style={{display: 'block', width: '100%', textAlign: 'left', padding: '6px 12px', fontSize: '13px', border: 0, background: 'transparent', color: 'inherit', cursor: busy ? 'wait' : 'pointer'}}
+        >
+            {busy ? t('menu.loading') : t('menu.label')}
+        </button>
+    );
+}
+
 function ExplorerPicker({context}: {context: Ctx}) {
     const {t, open, busy, executeQuery} = useDiagram(context);
     const [views, setViews] = useState<string[] | null>(null);
@@ -201,6 +234,7 @@ function ExplorerPicker({context}: {context: Ctx}) {
 
 function Entry({context}: {context: Ctx}) {
     if (context.__tabularisSlot === 'explorer.connection.actions') return <ExplorerPicker context={context} />;
+    if (context.__tabularisSlot === 'explorer.view.context-menu.items') return <ExplorerViewMenuItem context={context} />;
     return <GridEntry context={context} />;
 }
 

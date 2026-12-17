@@ -4,7 +4,8 @@
     "tooltip": "Show how this view is built"
   },
   "menu": {
-    "label": "View diagram"
+    "label": "View diagram",
+    "loading": "Reading the view…"
   },
   "panel": {
     "title": "View diagram: {{name}}",

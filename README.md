@@ -36,9 +36,10 @@ The plugin is listed as a driver only because Tabularis requires every plugin to
 
 ## Use
 
+- **Explorer, right-click (Tabularis 0.37.0 or later):** right-click a view in the Explorer and choose **View diagram**. It opens at once, and no data is loaded.
 - **Explorer:** under the connection header, pick a view in **View diagram** and it opens at once (**Open** opens the chosen view again). No data is loaded.
 - **Data grid:** with a view's data open, right-click a row and choose **View diagram**.
-- **Toolbar:** a **Diagram** button is also added, but Tabularis 0.35.0 draws plugin toolbar buttons underneath the toolbar, so it is not visible yet.
+- **Toolbar (Tabularis 0.36.0 or later):** a **Diagram** button in the data grid toolbar. Tabularis 0.35.0 drew plugin toolbar buttons underneath the toolbar, so it is hidden there.
 
 In the panel:
 
