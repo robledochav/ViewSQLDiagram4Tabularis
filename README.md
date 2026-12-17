@@ -20,7 +20,7 @@ If an older copy named **view-diagram** (1.2.4 or earlier) is installed, it show
 
 ## Manual
 
-The full manual, with screenshots: **[View Diagram 1.2.5 plugin for Tabularis manual -07.pdf](View%20Diagram%201.2.5%20plugin%20for%20Tabularis%20manual%20-07.pdf)**
+The full manual, with screenshots: **[ViewSQLDiagram4Tabularis 1.2.6 plugin manual -09.pdf](ViewSQLDiagram4Tabularis%201.2.6%20plugin%20manual%20-09.pdf)**
 
 ## Install by hand (Windows, without the registry)
 
